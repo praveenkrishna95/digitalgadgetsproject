@@ -1,7 +1,10 @@
 [build]
-  command = "npm run build"
+  command = "npm install --include=dev && npm run build"
   publish = "frontend/dist"
   functions = "backend/netlify/functions"
+
+[build.environment]
+  NPM_FLAGS = "--include=dev"
 
 [functions]
   node_bundler = "esbuild"
