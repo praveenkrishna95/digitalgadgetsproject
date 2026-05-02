@@ -154,28 +154,40 @@ Use these accounts after seeding the database:
 
 ## Deployment Notes
 
-### Frontend
+### Netlify
 
-The frontend can be deployed to Vercel. Set:
+This repository can deploy both the React frontend and the Express API on Netlify. The API runs through Netlify Functions using the configuration in `netlify.toml`.
 
+Use these Netlify build settings:
+
+- Base directory: leave blank
+- Package directory: leave blank
 - Build command: `npm run build`
-- Output directory: `frontend/dist`
+- Publish directory: `frontend/dist`
+- Functions directory: `backend/netlify/functions`
 
-You will also need to set:
+Add these Netlify environment variables:
 
 ```env
-VITE_API_URL=your_deployed_backend_api_url
+NODE_ENV=production
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_long_random_secret
+JWT_EXPIRES_IN=7d
+CLIENT_URL=https://your-netlify-site.netlify.app
+VITE_API_URL=/api
 ```
 
-### Backend
+Optional production variables:
 
-The backend can be deployed to platforms such as Render, Railway, or another Node.js hosting provider. Make sure these are configured in production:
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+```
 
-- MongoDB connection string
-- JWT secret
-- Client URL
-- Cloudinary credentials if uploads are used
-- Razorpay keys if payments are enabled
+The frontend calls `/api`, and Netlify rewrites those requests to the Express app through `/.netlify/functions/api`.
 
 ## Future Improvements
 
