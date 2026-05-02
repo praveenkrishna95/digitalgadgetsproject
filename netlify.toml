@@ -5,6 +5,8 @@
 
 [build.environment]
   NPM_FLAGS = "--include=dev"
+  VITE_API_URL = "/api"
+  CLIENT_URL = "https://digitalgadgetsproject.netlify.app"
 
 [functions]
   node_bundler = "esbuild"
